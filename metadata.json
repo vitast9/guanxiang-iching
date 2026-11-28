@@ -1,0 +1,8 @@
+{
+  "name": "观象玩辞",
+  "description": "易经六十四卦智慧与人生决策模拟互动游戏，通过关卡推演与卦象演变领悟中华哲学内涵。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

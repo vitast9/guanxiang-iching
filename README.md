@@ -1,11 +1,75 @@
-<div align="center">
+# 观象玩辞 · 易经智慧与人生决策模拟
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+一款融合《周易》六十四卦解读与人生抉择模拟的互动学习游戏。通过关卡推演、动爻化变与铜钱起卦模拟，引导使用者在具体情境中体会「时位」「中正」「阴阳消长」与「变易」的哲学内涵。
 
-  <h1>Built with AI Studio</h2>
+## 核心功能
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **问道关卡（六境十八关人生决策模拟）**
+  - 按「潜龙初发 → 涉川履险 → 谦亨感通 → 鼎革之时 → 损益持盈 → 既济未济」展开六个成长阶段。
+  - 每关先点击「本卦」六爻体察各爻时位线索，再于三项两难抉择中落子；不同选择会触发对应动爻，将**本卦实时化为之卦**，并影响「刚健、柔顺、人和、明察」四象心境平衡。
+  - 支持推演途中随时「返回首页（保留进度）」或「从头再来（清空并重置）」。
+- **演卦悟理（象数推演台）**
+  - **自由演卦推演**：点击六爻切换阴阳或设为动爻，也可直接切换上下八卦，即时观察本卦、之卦以及互卦、综卦、错卦的关联变化。
+  - **三枚铜钱起卦模拟**：还原「背为阳（3）、字为阴（2）」的传统金钱卦规则，配合古铜钱翻转落盘动画与五声音阶提示音，完整展现 6 老阴、7 少阳、8 少阴、9 老阳的成卦过程。
+- **六十四卦图谱**
+  - 完整收录周易通行本六十四卦，支持关键词检索与按上卦筛选。
+  - 支持在「序卦全表」与「八卦重卦 8×8 二维矩阵」间切换，每卦均配有卦辞、大象、名爻点拨、三境生活指引及互/综/错关联卦跳转。
+- **修行手札**
+  - 自动记录已悟心法条目与历练卦变轨迹，并归纳「易之三义、时与位、中正之道、物极必反」四大基础易学框架。
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 技术栈
 
-</div>
+- **前端框架**：React 19 + TypeScript
+- **构建工具**：Vite
+- **样式方案**：Tailwind CSS v4
+- **图标与音效**：Lucide React + 原生 Web Audio API 五声音阶合成音效
+- **本地存储**：浏览器 `localStorage` 自动保存游历进度（纯前端运行，无需配置后端或 API 密钥）
+
+## 本地运行
+
+```bash
+# 1. 安装依赖
+npm install
+
+# 2. 启动开发服务器（默认监听 3000 端口）
+npm run dev
+
+# 3. 类型检查
+npm run lint
+
+# 4. 构建生产版本
+npm run build
+```
+
+## 目录结构
+
+```text
+├── .github/                  # GitHub Actions CI 与 Issue 模板
+├── src/
+│   ├── assets/images/        # 关卡山水意境插画资源
+│   ├── components/
+│   │   ├── AncientCoin.tsx   # 外圆内方古铜钱 SVG 组件
+│   │   ├── CampaignView.tsx  # 六境人生决策模拟主流程
+│   │   ├── CodexView.tsx     # 六十四卦全表与 8×8 矩阵图谱
+│   │   ├── HexagramDiagram.tsx # 六爻卦象交互渲染组件
+│   │   ├── HexagramLabView.tsx # 自由演卦与铜钱起卦模拟台
+│   │   ├── JournalView.tsx   # 修行手札与易学框架页面
+│   │   └── TaijiBaguaMark.tsx # 先天太极八卦徽标组件
+│   ├── data/
+│   │   ├── chapters.ts       # 六境十八关剧情与爻变分支数据
+│   │   ├── hexagrams.ts      # 六十四卦完整数据与关系计算函数
+│   │   └── trigrams.ts       # 八卦基础属性与爻位哲学定义
+│   ├── types/iching.ts       # 核心 TypeScript 类型定义
+│   └── utils/sound.ts        # Web Audio API 五声音阶音效引擎
+├── CONTRIBUTING.md
+└── LICENSE
+```
+
+## 经典参考与改编说明
+
+- **经典依据**：全书 64 卦卦序、卦名、卦辞、大象及部分爻辞均依据传世《周易》通行本与《易传》（十翼），动爻化变及互/综/错关系严格遵守数学与传统象数体例。
+- **现代转译**：关卡中的现代生活情景与「刚健、柔顺、人和、明察」四象心境数值为便于理解而设计，属于教学向的现代游戏转译。
+
+## 开源协议
+
+本项目基于 [MIT License](./LICENSE) 开源。
